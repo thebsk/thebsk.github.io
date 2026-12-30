@@ -10,7 +10,8 @@ export default defineConfig({
     channel: process.env.CI ? undefined : 'chrome',
   },
   webServer: {
-    command: `npm run build && npm run preview -- --port ${port}`,
+    // Serves the dist that is already built: the one that was checked is the one tested and deployed.
+    command: `npm run preview -- --port ${port}`,
     port,
     reuseExistingServer: false,
     // Keeps the server in the foreground: Astro otherwise backgrounds it under AI agents.
