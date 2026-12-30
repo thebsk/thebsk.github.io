@@ -1,0 +1,24 @@
+---
+import { header, meta, notFound } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={notFound.title} description={meta.description} noindex>
+  <div class="page">
+    <header class="wrap">
+      <a class="name tap plain" href="/">{header.name}</a>
+    </header>
+    <main class="wrap">
+      <h1>{notFound.title}</h1>
+      <a class="tap" href={notFound.home.url}>{notFound.home.label}</a>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .page { min-height: 100vh; }
+  header { padding-block: 14px; }
+  .name { font-weight: 600; }
+  main { padding-block: clamp(44px, 7.5cqw, 112px); }
+  h1 { margin-bottom: 16px; font-size: clamp(30px, 3.6cqw, 46px); line-height: 1.1; }
+</style>

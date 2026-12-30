@@ -16,83 +16,85 @@ import Base from '../layouts/Base.astro';
       </nav>
     </header>
 
-    <section class="hero wrap">
-      <div class="intro">
-        <div class="pitch">
-          <h1>{hero.title}</h1>
-          <div class="pitch-body">
-            <p>{hero.intro}</p>
-            <div class="actions">
-              <a class="button tap plain" href={hero.primary.url}>{hero.primary.label}</a>
-              <a class="tap" href={hero.secondary.url}>{hero.secondary.label}</a>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="pitch">
+            <h1>{hero.title}</h1>
+            <div class="pitch-body">
+              <p>{hero.intro}</p>
+              <div class="actions">
+                <a class="button tap plain" href={hero.primary.url}>{hero.primary.label}</a>
+                <a class="tap" href={hero.secondary.url}>{hero.secondary.label}</a>
+              </div>
             </div>
           </div>
+          <Image
+            src={hero.portrait.src}
+            alt={hero.portrait.alt}
+            width={1000}
+            height={1000}
+            widths={[350, 440, 700, 880, 1000]}
+            sizes="(max-width: 389px) calc(125vw - 50px), 438px"
+            quality="high"
+            priority
+          />
         </div>
-        <Image
-          src={hero.portrait.src}
-          alt={hero.portrait.alt}
-          width={1000}
-          height={1000}
-          widths={[350, 440, 700, 880, 1000]}
-          sizes="(max-width: 389px) calc(125vw - 50px), 438px"
-          quality="high"
-          priority
-        />
-      </div>
-      <dl class="worked-on">
-        <dt class="muted">{workedOn.label}</dt>
-        {workedOn.apps.map((app) => (
-          <dd><a class="tap plain" href={app.url}>{app.label}</a></dd>
-        ))}
-      </dl>
-    </section>
+        <dl class="worked-on">
+          <dt class="muted">{workedOn.label}</dt>
+          {workedOn.apps.map((app) => (
+            <dd><a class="tap plain" href={app.url}>{app.label}</a></dd>
+          ))}
+        </dl>
+      </section>
 
-    <section id="work" class="work wrap">
-      <h2 class="section-title">{sections.work.title}</h2>
-      {cases.map((study) => <Case {...study} />)}
-    </section>
+      <section id="work" class="work wrap">
+        <h2 class="section-title">{sections.work.title}</h2>
+        {cases.map((study) => <Case {...study} />)}
+      </section>
 
-    <section class="recommendation wrap" aria-label={sections.recommendation.label}>
-      <figure>
-        <blockquote class="lead">{recommendation.lead}</blockquote>
-        <figcaption>
-          <span class="author">{recommendation.name}</span>
-          <span class="source muted">{recommendation.source}</span>
-        </figcaption>
-        <blockquote class="second">{recommendation.second}</blockquote>
-      </figure>
-    </section>
+      <section class="recommendation wrap" aria-label={sections.recommendation.label}>
+        <figure>
+          <blockquote class="lead">{recommendation.lead}</blockquote>
+          <figcaption>
+            <span class="author">{recommendation.name}</span>
+            <span class="source muted">{recommendation.source}</span>
+          </figcaption>
+          <blockquote class="second">{recommendation.second}</blockquote>
+        </figure>
+      </section>
 
-    <section id="products" class="products">
-      <div class="wrap">
-        <h2>{sections.products.title}</h2>
-        <p>{sections.products.intro}</p>
+      <section id="products" class="products">
+        <div class="wrap">
+          <h2>{sections.products.title}</h2>
+          <p>{sections.products.intro}</p>
+          <div class="grid">
+            {products.map((product) => <Product {...product} />)}
+          </div>
+        </div>
+      </section>
+
+      <section class="problems wrap">
+        <h2 class="section-title">{sections.problems.title}</h2>
         <div class="grid">
-          {products.map((product) => <Product {...product} />)}
+          {problems.map((problem) => <Problem {...problem} />)}
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="problems wrap">
-      <h2 class="section-title">{sections.problems.title}</h2>
-      <div class="grid">
-        {problems.map((problem) => <Problem {...problem} />)}
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <h2>{sections.contact.title}</h2>
-        <p>{sections.contact.lead}</p>
-        <a class="email tap" href={`mailto:${contact.email}`}>{contact.email}</a>
-        <div class="bottom">
-          <span>{sections.contact.location}</span>
-          <span class="links">
-            {sections.contact.links.map((link) => <a class="tap" href={link.url}>{link.label}</a>)}
-          </span>
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <h2>{sections.contact.title}</h2>
+          <p>{sections.contact.lead}</p>
+          <a class="email tap" href={`mailto:${contact.email}`}>{contact.email}</a>
+          <div class="bottom">
+            <span>{sections.contact.location}</span>
+            <span class="links">
+              {sections.contact.links.map((link) => <a class="tap" href={link.url}>{link.label}</a>)}
+            </span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   </div>
 </Base>
 

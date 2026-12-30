@@ -20,6 +20,7 @@ export const contact = {
 export const meta = {
   title: 'Burak Sinan Karabulut, Senior Android Engineer',
   description: 'Senior Android engineer with 10 years of experience in legacy migrations, rebuilds, Jetpack Compose and Kotlin Multiplatform.',
+  jobTitle: 'Senior Android Engineer',
 };
 
 export const header = {
@@ -37,6 +38,18 @@ export const hero = {
   primary: { label: 'See the work', url: '#work' } satisfies Link,
   secondary: { label: 'Write to me', url: `mailto:${contact.email}` } satisfies Link,
   portrait: { src: portrait, alt: 'Portrait of Burak Sinan Karabulut' },
+};
+
+export const shareImage = {
+  url: '/og.png',
+  width: '1200',
+  height: '630',
+  alt: `${hero.title} ${header.name}, with his portrait.`,
+};
+
+export const notFound = {
+  title: "This page doesn't exist.",
+  home: { label: 'Go to the home page', url: '/' } satisfies Link,
 };
 
 export const workedOn = {

@@ -1,12 +1,26 @@
 ---
+import { contact, header, meta, shareImage } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
+  /** For pages that stand in for no address of their own: no canonical link, preview or structured data. */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(shareImage.url, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: header.name,
+  jobTitle: meta.jobTitle,
+  url,
+  sameAs: [contact.linkedin, contact.github],
+};
 ---
 
 <!doctype html>
@@ -16,6 +30,24 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content={shareImage.width} />
+        <meta property="og:image:height" content={shareImage.height} />
+        <meta property="og:image:alt" content={shareImage.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+      </>
+    )}
   </head>
   <body>
     <slot />

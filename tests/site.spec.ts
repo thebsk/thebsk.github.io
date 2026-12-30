@@ -23,3 +23,21 @@ test('CV downloads', async ({ request }) => {
   const r = await request.get('/Burak-Sinan-Karabulut-CV.pdf');
   expect(r.status()).toBe(200); expect((await r.body()).subarray(0, 4).toString()).toBe('%PDF');
 });
+test('link preview is complete', async ({ page, request }) => {
+  await page.goto('/');
+  const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(og).toBe('https://thebsk.github.io/og.png');
+  expect((await request.get('/og.png')).status()).toBe(200);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thebsk.github.io/');
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(ld).toMatchObject({ '@type': 'Person', name: 'Burak Sinan Karabulut', jobTitle: 'Senior Android Engineer' });
+  expect(ld.sameAs).toEqual(['https://www.linkedin.com/in/buraksinankarabulut', 'https://github.com/thebsk']);
+});
+test('deep 404 is styled and leads home', async ({ page }) => {
+  const r = await page.goto('/work/x'); expect(r!.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText("This page doesn't exist.");
+  await expect(page.locator('h1')).toHaveCSS('font-family', /Geist/);
+  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"], script[type="application/ld+json"]')).toHaveCount(0);
+});
