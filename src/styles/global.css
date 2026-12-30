@@ -1,0 +1,50 @@
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+:root {
+  --ink: #14171a;
+  --text: #3c4349;
+  --muted: #565d64;
+  --line: #dcdfe2;
+  --paper: #ffffff;
+  --wash: #f2f3f4;
+  --on-ink: #d3d7da;
+  --on-ink-line: #434a50;
+  --focus: #2f6fdb;
+}
+
+body { margin: 0; }
+h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3, h4 { font-weight: 500; }
+h1, h2 { letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.6cqw, 46px); line-height: 1.1; }
+img { display: block; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.page {
+  container-type: inline-size;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-inline: clamp(20px, 5cqw, 72px);
+}
+/* A link with a touch target at least 44px high. */
+.tap { display: inline-flex; align-items: center; min-height: 44px; }
+.plain { text-decoration: none; }
+.muted { color: var(--muted); font-size: 15px; }
+.section-title { margin-bottom: clamp(28px, 3.4cqw, 48px); }
+/* Label and value pairs in the case studies and products. */
+.fact dt { color: var(--muted); font-size: 15px; }
+.fact dd { font-weight: 500; letter-spacing: -0.02em; }

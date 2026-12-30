@@ -1,0 +1,52 @@
+---
+import type { CaseStudy } from '../data/site';
+
+type Props = CaseStudy;
+
+const { id, name, role, via, link, title, body, facts } = Astro.props;
+---
+
+<article id={id}>
+  <div>
+    <h3>{name}</h3>
+    <p class="role muted">{role}{via && <><br />via {via}</>}</p>
+    {link && <a class="store tap" href={link.url} aria-label={`${name} on ${link.label}`}>{link.label}</a>}
+  </div>
+  <div class="story">
+    <h4>{title}</h4>
+    {body.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <dl>
+    {facts.map((fact) => (
+      <div class="fact">
+        <dt>{fact.label}</dt>
+        <dd class:list={{ numeric: /^\d/.test(fact.value) }}>{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+</article>
+
+<style>
+  article {
+    border-top: 1px solid var(--line);
+    padding: 36px 0 44px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 20px 48px;
+  }
+  h3 { font-size: 18px; font-weight: 600; }
+  .role { margin-top: 4px; }
+  .store { font-size: 16px; }
+  h4 {
+    margin-bottom: 12px;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .story p { color: var(--text); }
+  .story p + p { margin-top: 14px; }
+  dl { display: flex; flex-direction: column; gap: 14px; }
+  dd { font-size: 18px; line-height: 1.25; }
+  dd.numeric { font-size: 34px; }
+</style>

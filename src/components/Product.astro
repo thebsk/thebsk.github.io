@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../data/site';
+
+type Props = Product;
+
+const { name, tagline, body, stats, links, images, background } = Astro.props;
+---
+
+<article>
+  <div class="screens" style={{ background }}>
+    {images.map((image) => (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={640}
+        height={1390}
+        widths={[160, 280, 420, 540, 640]}
+        sizes="(max-width: 781px) calc(38vw - 14px), 210px"
+        quality="high"
+      />
+    ))}
+  </div>
+  <div class="details">
+    <h3>{name}</h3>
+    <p class="tagline">{tagline}</p>
+    <p class="about">{body}</p>
+    <dl>
+      {stats.map((stat) => (
+        <div class="fact">
+          <dd>{stat.value}</dd>
+          <dt>{stat.label}</dt>
+        </div>
+      ))}
+    </dl>
+    <div class="links">
+      {links.map((link) => <a class="tap" href={link.url}>{link.label}</a>)}
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    background: var(--paper);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .screens {
+    padding: clamp(28px, 4cqw, 52px) 9% 0;
+    height: clamp(300px, 34cqw, 440px);
+    box-sizing: border-box;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7%;
+  }
+  .screens > :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 640 / 1390;
+    border-radius: 11% / 5.1%;
+    border: 6px solid #0b0d0f;
+    box-sizing: border-box;
+    background: #0b0d0f;
+  }
+  .details {
+    padding: clamp(22px, 2.6cqw, 34px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-grow: 1;
+  }
+  h3 { font-size: 25px; letter-spacing: -0.02em; }
+  .tagline { font-weight: 500; }
+  .about { color: var(--text); }
+  dl { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 14px 40px; }
+  dd { font-size: 30px; line-height: 1.2; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: auto; }
+</style>

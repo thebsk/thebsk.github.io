@@ -1,0 +1,18 @@
+---
+import type { Problem } from '../data/site';
+
+type Props = Problem;
+
+const { title, body } = Astro.props;
+---
+
+<div>
+  <h3>{title}</h3>
+  <p>{body}</p>
+</div>
+
+<style>
+  div { border-top: 1px solid var(--ink); padding-top: 18px; }
+  h3 { margin-bottom: 10px; font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; }
+  p { color: var(--text); }
+</style>
